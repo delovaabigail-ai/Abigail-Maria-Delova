@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧚‍♀️ PETUALANGAN DUNIA PELUANG: THE MAGICAL FAIRY TALE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            fairyPink: '#FFB7D5',
+            fairyLavender: '#D8B4FE',
+            fairySky: '#BAE6FD',
+            fairyGold: '#FDE68A',
+            fairyMint: '#A7F3D0',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(155deg, #FDF2F8 0%, #F3E8FF 36%, #E0F2FE 72%, #FEF9C3 100%);
+      background-attachment: fixed;
+      color: #3B2F63;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Tombol 3D Negeri Dongeng */
+    .btn-magic {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 5px 0 rgba(88, 28, 135, 0.22);
+    }
+    .btn-magic:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 0 rgba(88, 28, 135, 0.22);
+    }
+    .btn-magic:active:not(:disabled) {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 2px 0 rgba(88, 28, 135, 0.22);
+    }
+
+    /* Kartu Kastel Pastel */
+    .card-fairy {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 14px 32px rgba(109, 40, 217, 0.12);
+      border-radius: 1.85rem;
+    }
+
+    /* Buku Sihir Terbuka */
+    .magic-book {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 4px solid #F59E0B;
+      box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.18), 0 12px 28px rgba(180, 83, 9, 0.14);
+    }
+
+    /* Animasi Terbang Peri Luna */
+    @keyframes fairyHover {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .animate-fairy {
+      animation: fairyHover 3.2s ease-in-out infinite;
+    }
+
+    /* Peri Terbang Cepat Saat Menyihir */
+    @keyframes fairyCastSpell {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      30% { transform: translate(14px, -16px) scale(1.16) rotate(12deg); }
+      65% { transform: translate(-6px, -8px) scale(1.12) rotate(-8deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    }
+    .animate-cast {
+      animation: fairyCastSpell 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Kilauan Bintang */
+    @keyframes twinkleStar {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.22) rotate(15deg); opacity: 0.85; }
+    }
+    .animate-twinkle {
+      animation: twinkleStar 2.1s ease-in-out infinite;
+    }
+
+    /* Transisi Masuk Halaman */
+    @keyframes pagePop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .page-enter {
+      animation: pagePop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animasi Lempar Koin & Dadu */
+    @keyframes spinToss {
+      0% { transform: rotate(0deg) scale(1); }
+      35% { transform: rotate(-24deg) scale(1.2); }
+      70% { transform: rotate(24deg) scale(1.2); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .animate-toss {
+      animation: spinToss 0.45s ease-in-out;
+    }
+
+    /* =========================================================
+       ANIMASI SIHIR PENGUBAH JAWABAN OLEH PERI LUNA
+       ========================================================= */
+    @keyframes magicBeamSweep {
+      0% { opacity: 0; transform: scaleX(0.1) scaleY(0.5); }
+      45% { opacity: 1; transform: scaleX(1.05) scaleY(1.2); }
+      100% { opacity: 0; transform: scaleX(1) scaleY(0.8); }
+    }
+    .magic-beam-active {
+      animation: magicBeamSweep 0.95s ease-out forwards;
+    }
+
+    @keyframes spellTransformCard {
+      0% { transform: scale(1); filter: brightness(1); }
+      35% { transform: scale(1.06) rotate(-1.5deg); filter: brightness(1.35) drop-shadow(0 0 18px #FDE047); }
+      70% { transform: scale(1.04) rotate(1.5deg); filter: brightness(1.25) drop-shadow(0 0 22px #34D399); }
+      100% { transform: scale(1.02) rotate(0deg); filter: brightness(1); }
+    }
+    .card-spell-transformed {
+      animation: spellTransformCard 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Partikel Bintang Jatuh / Konfeti */
+    .confetti-star {
+      position: fixed;
+      top: -24px;
+      z-index: 60;
+      pointer-events: none;
+      animation: fallDown linear forwards;
+    }
+    @keyframes fallDown {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg) scale(0.8); opacity: 0; }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pink-200 selection:text-purple-950">
+
+  <!-- DEKORASI LATAR NEGERI DONGENG (AWAN KAWAII & BINTANG SIHIR) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-75" aria-hidden="true">
+    <svg class="absolute top-20 left-3 w-28 sm:w-36 animate-fairy" viewBox="0 0 160 90" fill="none">
+      <path d="M40 75H125C141.569 75 155 61.5685 155 45C155 29.8825 143.82 17.376 129.277 15.2913C123.516 6.1038 113.285 0 101.6 0C86.7942 0 74.265 9.8117 70.181 23.3145C66.3324 21.2016 61.9114 20 57.2 20C43.1337 20 31.5924 30.7276 30.3198 44.4557C16.1286 45.7745 5 57.6948 5 72.2C5 73.7464 6.2536 75 7.8 75H40Z" fill="#FFFFFF"/>
+      <circle cx="68" cy="48" r="3.5" fill="#4C1D95"/>
+      <circle cx="96" cy="48" r="3.5" fill="#4C1D95"/>
+      <path d="M77 52C79 56 85 56 87 52" stroke="#4C1D95" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="60" cy="54" rx="5" ry="3" fill="#F9A8D4"/>
+      <ellipse cx="104" cy="54" rx="5" ry="3" fill="#F9A8D4"/>
+    </svg>
+
+    <svg class="absolute top-28 right-5 w-14 sm:w-20 animate-twinkle" viewBox="0 0 64 64" fill="none">
+      <path d="M32 4L39.8 21.8L59 24.1L44.7 37.1L48.7 56L32 46.3L15.3 56L19.3 37.1L5 24.1L24.2 21.8L32 4Z" fill="#FDE047" stroke="#EAB308" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="27" cy="31" r="2" fill="#4C1D95"/>
+      <circle cx="37" cy="31" r="2" fill="#4C1D95"/>
+      <path d="M30 35C31 37 33 37 34 35" stroke="#4C1D95" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       HEADER & NAVIGASI CEPAT ANTAR MISI
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-white/92 backdrop-blur-md border-b-4 border-purple-200 shadow-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo & Judul -->
+      <button onclick="navigateTo('beranda')" class="flex items-center gap-2 text-left group focus:outline-none">
+        <span class="text-2xl sm:text-3xl group-hover:scale-110 transition-transform">🧚‍♀️</span>
+        <div>
+          <span class="font-display font-bold text-sm sm:text-lg text-purple-950 leading-none block">The Magical Fairy Tale</span>
+          <span class="text-[11px] font-bold text-pink-500 hidden sm:inline">Petualangan Dunia Peluang</span>
+        </div>
+      </button>
+
+      <!-- HUD Skor, Bintang & Tombol Audio -->
+      <div class="flex items-center gap-2 order-2 lg:order-3">
+        <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3 py-1 rounded-full shadow-sm" title="Total Skor & Bintang">
+          <span class="text-base animate-twinkle">⭐</span>
+          <span id="hud-score" class="font-display font-bold text-amber-950 text-sm sm:text-base">0</span>
+          <span class="text-xs font-bold text-amber-700 hidden sm:inline">Poin</span>
+        </div>
+
+        <button id="sound-toggle" onclick="toggleSound()" class="btn-magic bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-400 text-emerald-950 px-3 py-1.5 rounded-full font-display font-semibold text-xs sm:text-sm flex items-center gap-1">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-text" class="hidden sm:inline">Suara On</span>
+        </button>
+      </div>
+
+      <!-- Menu Navigasi Cepat -->
+      <nav class="w-full lg:w-auto order-3 lg:order-2 flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn px-3 py-1.5 rounded-full font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all">
+          🏰 Beranda
+        </button>
+        <button onclick="navigateTo('misi1')" data-nav="misi1" class="nav-btn px-3 py-1.5 rounded-full font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all">
+          🎯 Misi 1: Tujuan
+        </button>
+        <button onclick="navigateTo('materi')" data-nav="materi" class="nav-btn px-3 py-1.5 rounded-full font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all">
+          📚 Misi 2–5: Materi
+        </button>
+        <button onclick="navigateTo('kuis')" data-nav="kuis" class="nav-btn px-3 py-1.5 rounded-full font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all">
+          🪄 Tantangan Luna
+        </button>
+        <button onclick="navigateTo('refleksi')" data-nav="refleksi" class="nav-btn px-3 py-1.5 rounded-full font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all">
+          🌈 Refleksi
+        </button>
+        <button onclick="navigateTo('akhir')" data-nav="akhir" class="nav-btn px-3 py-1.5 rounded-full font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all">
+          👑 Harta Karun
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- PANEL PEMANDU: PERI LUNA & TONGKAT SIHIR -->
+    <div id="luna-guide-bar" class="mb-6 flex flex-col sm:flex-row items-center gap-3 sm:gap-4 bg-white/92 border-3 border-pink-200 rounded-3xl p-3.5 sm:p-4 shadow-sm">
+      <!-- Ilustrasi SVG Kartun Kawaii Peri Luna -->
+      <div id="luna-avatar-box" class="shrink-0 animate-fairy">
+        <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 120 120" fill="none">
+          <!-- Sayap Peri Berkilau -->
+          <ellipse cx="25" cy="66" rx="19" ry="13" transform="rotate(-25 25 66)" fill="#BAE6FD" stroke="#38BDF8" stroke-width="2.5"/>
+          <ellipse cx="95" cy="66" rx="19" ry="13" transform="rotate(25 95 66)" fill="#BAE6FD" stroke="#38BDF8" stroke-width="2.5"/>
+          <ellipse cx="28" cy="84" rx="13" ry="9" transform="rotate(15 28 84)" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/>
+          <ellipse cx="92" cy="84" rx="13" ry="9" transform="rotate(-15 92 84)" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/>
+          <!-- Rambut Pastel Pink-Lavender -->
+          <circle cx="60" cy="64" r="33" fill="#F472B6" stroke="#4C1D95" stroke-width="3"/>
+          <circle cx="32" cy="52" r="10" fill="#F472B6" stroke="#4C1D95" stroke-width="2.5"/>
+          <circle cx="88" cy="52" r="10" fill="#F472B6" stroke="#4C1D95" stroke-width="2.5"/>
+          <!-- Wajah Kawaii -->
+          <ellipse cx="60" cy="68" rx="25" ry="23" fill="#FFF1E6" stroke="#4C1D95" stroke-width="3"/>
+          <!-- Mahkota Bunga & Bintang Peri -->
+          <path d="M42 45L48 33L54 43L60 29L66 43L72 33L78 45Z" fill="#FDE047" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Mata Besar Berkilau -->
+          <circle cx="49" cy="66" r="4.5" fill="#3B2F63"/>
+          <circle cx="47.5" cy="64.5" r="1.7" fill="#FFFFFF"/>
+          <circle cx="71" cy="66" r="4.5" fill="#3B2F63"/>
+          <circle cx="69.5" cy="64.5" r="1.7" fill="#FFFFFF"/>
+          <!-- Pipi Merona -->
+          <ellipse cx="42" cy="73" rx="4.5" ry="2.5" fill="#F9A8D4"/>
+          <ellipse cx="78" cy="73" rx="4.5" ry="2.5" fill="#F9A8D4"/>
+          <!-- Senyum -->
+          <path d="M55 75C57.5 78.5 62.5 78.5 65 75" stroke="#4C1D95" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- Tongkat Sihir Bintang Emas -->
+          <line x1="93" y1="104" x2="108" y2="75" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+          <path d="M108 64L111 71L118 72L113 77L114 84L108 80L102 84L103 77L98 72L105 71L108 64Z" fill="#FDE047" stroke="#EAB308" stroke-width="1.8"/>
+        </svg>
+      </div>
+
+      <!-- Dialog Peri Luna -->
+      <div class="flex-1 text-center sm:text-left">
+        <div class="inline-flex items-center gap-1.5 bg-pink-100 text-pink-900 font-display font-bold text-xs px-3 py-0.5 rounded-full mb-1">
+          <span>🧚‍♀️ Peri Luna — Pemandu Negeri Dongeng</span>
+        </div>
+        <p id="luna-speech" class="text-sm sm:text-base font-bold text-purple-950 leading-relaxed">
+          Halo Petualang! Kamu sedang berada di Negeri Dongeng Peluang. Ayo selesaikan misi-misi ajaib bersama aku, Unicorn Mochi, dan Naga Kecil Bubu untuk menemukan Kristal Keberuntungan!
+        </p>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         1. HALAMAN BERANDA (GERBANG NEGERI DONGENG)
+         ========================================================= -->
+    <section id="page-beranda" class="page-section page-enter space-y-6">
+      <div class="card-fairy p-6 sm:p-10 text-center relative overflow-hidden">
+        <div class="inline-block bg-gradient-to-r from-pink-200 via-purple-200 to-sky-200 border-2 border-white px-4 py-1.5 rounded-full shadow-sm mb-3">
+          <span class="font-display font-bold text-xs sm:text-sm text-purple-950">✨ Game Edukasi Matematika Interaktif SMA ✨</span>
+        </div>
+
+        <h1 class="font-display font-bold text-2xl sm:text-4xl text-purple-950 tracking-tight leading-tight">
+          PETUALANGAN DUNIA PELUANG:<br/>THE MAGICAL FAIRY TALE
+        </h1>
+        <p class="font-display font-semibold text-base sm:text-xl text-pink-600 mt-2 mb-5">
+          "Jelajahi Negeri Ajaib, Pecahkan Misteri, dan Temukan Kristal Keberuntungan!"
+        </p>
+
+        <!-- Ilustrasi SVG Kastel Kerajaan Megah, Pelangi & Kristal -->
+        <div class="max-w-lg mx-auto my-3">
+          <svg class="w-full h-auto drop-shadow-md" viewBox="0 0 460 235" fill="none">
+            <!-- Pelangi Pastel -->
+            <path d="M55 185C55 91.1116 131.112 15 225 15C318.888 15 395 91.1116 395 185" stroke="#F9A8D4" stroke-width="13" stroke-linecap="round"/>
+            <path d="M70 185C70 99.3959 139.396 30 225 30C310.604 30 380 99.3959 380 185" stroke="#FDE68A" stroke-width="13" stroke-linecap="round"/>
+            <path d="M85 185C85 107.68 147.68 45 225 45C302.32 45 365 107.68 365 185" stroke="#A7F3D0" stroke-width="13" stroke-linecap="round"/>
+            <path d="M100 185C100 115.964 155.964 60 225 60C294.036 60 350 115.964 350 185" stroke="#BAE6FD" stroke-width="13" stroke-linecap="round"/>
+
+            <!-- Bukit Hijau Hutan Ajaib -->
+            <ellipse cx="230" cy="202" rx="205" ry="27" fill="#A7F3D0" stroke="#34D399" stroke-width="3"/>
+
+            <!-- Kastel Kerajaan -->
+            <rect x="135" y="110" width="36" height="78" rx="4" fill="#F3E8FF" stroke="#6D28D9" stroke-width="3"/>
+            <polygon points="130,110 153,73 176,110" fill="#F472B6" stroke="#6D28D9" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="153" cy="133" r="6" fill="#BAE6FD" stroke="#6D28D9" stroke-width="2"/>
+
+            <rect x="289" y="110" width="36" height="78" rx="4" fill="#F3E8FF" stroke="#6D28D9" stroke-width="3"/>
+            <polygon points="284,110 307,73 330,110" fill="#F472B6" stroke="#6D28D9" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="307" cy="133" r="6" fill="#BAE6FD" stroke="#6D28D9" stroke-width="2"/>
+
+            <rect x="171" y="90" width="118" height="98" rx="6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="3"/>
+            <polygon points="164,90 230,39 296,90" fill="#C084FC" stroke="#6D28D9" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="230" y1="39" x2="230" y2="19" stroke="#6D28D9" stroke-width="3"/>
+            <polygon points="230,19 252,26 230,33" fill="#FDE047" stroke="#EAB308" stroke-width="2"/>
+
+            <!-- Gerbang Kastel -->
+            <path d="M208 188V151C208 138.85 217.85 129 230 129C242.15 129 252 138.85 252 151V188H208Z" fill="#FDE68A" stroke="#6D28D9" stroke-width="3"/>
+            <circle cx="230" cy="109" r="9" fill="#F9A8D4" stroke="#6D28D9" stroke-width="2.5"/>
+
+            <!-- Kristal Keberuntungan Kiri & Kanan -->
+            <polygon points="88,125 102,102 116,125 102,148" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/>
+            <polygon points="344,125 358,102 372,125 358,148" fill="#F472B6" stroke="#DB2777" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <!-- Input Nama Pemain -->
+        <div class="max-w-md mx-auto bg-purple-50/90 border-3 border-purple-200 rounded-3xl p-4 sm:p-5 mb-6 shadow-sm">
+          <label for="player-name-input" class="font-display font-bold text-sm sm:text-base text-purple-950 block mb-2">
+            ✍️ Masukkan Nama Petualangmu:
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="player-name-input"
+              type="text"
+              value="Petualang Ajaib"
+              maxlength="28"
+              oninput="updatePlayerName(this.value)"
+              placeholder="Ketik namamu di sini..."
+              class="flex-1 rounded-2xl border-2 border-purple-300 px-4 py-2.5 text-center sm:text-left font-display font-semibold text-base text-purple-950 bg-white focus:outline-none focus:border-pink-400"
+            />
+            <button onclick="startAdventure()" class="btn-magic bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white font-display font-bold text-base px-6 py-2.5 rounded-2xl border-2 border-white">
+              Mulai Petualangan ✨
+            </button>
+          </div>
+        </div>
+
+        <!-- Peta Cepat Misi Negeri Dongeng -->
+        <div class="border-t-2 border-dashed border-purple-200 pt-5">
+          <h3 class="font-display font-bold text-base sm:text-lg text-purple-900 mb-3">🗺️ Peta Petualangan Negeri Dongeng</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-left">
+            <button onclick="navigateTo('misi1')" class="btn-magic bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 p-3 rounded-2xl">
+              <span class="text-xl">🎯</span>
+              <span class="block text-[11px] font-extrabold text-amber-700 mt-1">Misi 1</span>
+              <h4 class="font-display font-bold text-xs sm:text-sm text-purple-950">Gerbang Kerajaan</h4>
+            </button>
+            <button onclick="openMaterialMission(2)" class="btn-magic bg-pink-100 hover:bg-pink-200 border-2 border-pink-300 p-3 rounded-2xl">
+              <span class="text-xl">🏰</span>
+              <span class="block text-[11px] font-extrabold text-pink-700 mt-1">Misi 2</span>
+              <h4 class="font-display font-bold text-xs sm:text-sm text-purple-950">Kastel Pengetahuan</h4>
+            </button>
+            <button onclick="openMaterialMission(3)" class="btn-magic bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 p-3 rounded-2xl">
+              <span class="text-xl">🌳</span>
+              <span class="block text-[11px] font-extrabold text-emerald-700 mt-1">Misi 3</span>
+              <h4 class="font-display font-bold text-xs sm:text-sm text-purple-950">Hutan Misteri</h4>
+            </button>
+            <button onclick="openMaterialMission(4)" class="btn-magic bg-purple-100 hover:bg-purple-200 border-2 border-purple-300 p-3 rounded-2xl">
+              <span class="text-xl">🪄</span>
+              <span class="block text-[11px] font-extrabold text-purple-700 mt-1">Misi 4</span>
+              <h4 class="font-display font-bold text-xs sm:text-sm text-purple-950">Menara Sihir</h4>
+            </button>
+            <button onclick="openMaterialMission(5)" class="btn-magic bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 p-3 rounded-2xl">
+              <span class="text-xl">🦄</span>
+              <span class="block text-[11px] font-extrabold text-sky-700 mt-1">Misi 5</span>
+              <h4 class="font-display font-bold text-xs sm:text-sm text-purple-950">Taman Keajaiban</h4>
+            </button>
+            <button onclick="navigateTo('kuis')" class="btn-magic bg-rose-100 hover:bg-rose-200 border-2 border-rose-300 p-3 rounded-2xl">
+              <span class="text-xl">⭐</span>
+              <span class="block text-[11px] font-extrabold text-rose-700 mt-1">Tantangan</span>
+              <h4 class="font-display font-bold text-xs sm:text-sm text-purple-950">10 Soal Peri Luna</h4>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. MISI 1: GERBANG KERAJAAN (TUJUAN PEMBELAJARAN)
+         ========================================================= -->
+    <section id="page-misi1" class="page-section hidden page-enter">
+      <div class="magic-book rounded-3xl p-6 sm:p-10 relative">
+        <div class="text-center mb-6">
+          <span class="inline-block bg-amber-200 border-2 border-amber-400 text-amber-950 font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full mb-2">
+            📖 Buku Sihir Terbuka — Misi 1: Gerbang Kerajaan
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-amber-950">
+            🎯 TUJUAN PEMBELAJARAN
+          </h2>
+          <p class="mt-2 text-sm sm:text-base font-bold text-amber-900">
+            Setelah menyelesaikan permainan di Negeri Dongeng ini, <span class="player-name-label text-pink-600">Petualang Ajaib</span> diharapkan mampu:
+          </p>
+        </div>
+
+        <!-- Ilustrasi SVG Buku Sihir Terbuka Bercahaya -->
+        <div class="max-w-xs mx-auto mb-6">
+          <svg class="w-44 h-auto mx-auto animate-fairy" viewBox="0 0 220 120" fill="none">
+            <!-- Cahaya Bintang dari Buku -->
+            <path d="M110 10L114 20L124 21L116 28L118 38L110 33L102 38L104 28L96 21L106 20L110 10Z" fill="#FDE047" stroke="#EAB308" stroke-width="2"/>
+            <circle cx="75" cy="28" r="4" fill="#F472B6"/>
+            <circle cx="145" cy="28" r="4" fill="#38BDF8"/>
+            <!-- Sampul Buku -->
+            <path d="M22 48L110 58L198 48V104L110 112L22 104V48Z" fill="#A855F7" stroke="#4C1D95" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Halaman Kiri & Kanan -->
+            <path d="M28 44C60 40 92 46 110 56V106C92 96 60 92 28 96V44Z" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+            <path d="M192 44C160 40 128 46 110 56V106C128 96 160 92 192 96V44Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+            <!-- Garis Tulisan Sihir -->
+            <line x1="44" y1="60" x2="92" y2="64" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <line x1="44" y1="72" x2="88" y2="76" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <line x1="128" y1="64" x2="176" y2="60" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <line x1="132" y1="76" x2="176" y2="72" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="space-y-3.5 max-w-3xl mx-auto mb-8">
+          <div class="bg-white/95 border-2 border-amber-300 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-pink-400 text-white font-display font-bold text-lg flex items-center justify-center">1</span>
+            <p class="font-bold text-sm sm:text-base text-purple-950">Memahami pengertian peluang suatu kejadian.</p>
+          </div>
+          <div class="bg-white/95 border-2 border-amber-300 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-sky-400 text-white font-display font-bold text-lg flex items-center justify-center">2</span>
+            <p class="font-bold text-sm sm:text-base text-purple-950">Menentukan ruang sampel <strong>(S)</strong> dan titik sampel.</p>
+          </div>
+          <div class="bg-white/95 border-2 border-amber-300 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-amber-400 text-white font-display font-bold text-lg flex items-center justify-center">3</span>
+            <p class="font-bold text-sm sm:text-base text-purple-950">Menghitung peluang suatu kejadian sederhana menggunakan rumus.</p>
+          </div>
+          <div class="bg-white/95 border-2 border-amber-300 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-emerald-400 text-white font-display font-bold text-lg flex items-center justify-center">4</span>
+            <p class="font-bold text-sm sm:text-base text-purple-950">Membedakan kejadian pasti, mungkin, dan mustahil.</p>
+          </div>
+          <div class="bg-white/95 border-2 border-amber-300 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-purple-500 text-white font-display font-bold text-lg flex items-center justify-center">5</span>
+            <p class="font-bold text-sm sm:text-base text-purple-950">Menyelesaikan permasalahan peluang dalam kehidupan sehari-hari.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-amber-300/70">
+          <button onclick="navigateTo('beranda')" class="btn-magic bg-white hover:bg-amber-50 text-amber-950 font-display font-bold px-5 py-3 rounded-full border-2 border-amber-300">
+            ⬅️ Beranda
+          </button>
+          <button onclick="openMaterialMission(2)" class="btn-magic bg-gradient-to-r from-pink-500 to-purple-600 text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-full border-2 border-white">
+            Lanjut ke Misi 2: Kastel Pengetahuan 🏰
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. MISI 2–5: MATERI PETUALANGAN DUNIA PELUANG
+         ========================================================= -->
+    <section id="page-materi" class="page-section hidden page-enter space-y-5">
+      <!-- Navigasi 4 Tempat Ajaib -->
+      <div class="bg-white/90 border-4 border-white rounded-3xl p-3 shadow-md">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+          <button onclick="openMaterialMission(2)" id="tab-mission-2" class="mission-tab btn-magic p-3 rounded-2xl border-2 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🏰</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-white/80">Misi 2</span>
+            </div>
+            <p class="font-display font-bold text-sm sm:text-base mt-1 leading-tight">Kastel Pengetahuan</p>
+          </button>
+
+          <button onclick="openMaterialMission(3)" id="tab-mission-3" class="mission-tab btn-magic p-3 rounded-2xl border-2 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🌳</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-white/80">Misi 3</span>
+            </div>
+            <p class="font-display font-bold text-sm sm:text-base mt-1 leading-tight">Hutan Misteri</p>
+          </button>
+
+          <button onclick="openMaterialMission(4)" id="tab-mission-4" class="mission-tab btn-magic p-3 rounded-2xl border-2 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🪄</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-white/80">Misi 4</span>
+            </div>
+            <p class="font-display font-bold text-sm sm:text-base mt-1 leading-tight">Menara Sihir</p>
+          </button>
+
+          <button onclick="openMaterialMission(5)" id="tab-mission-5" class="mission-tab btn-magic p-3 rounded-2xl border-2 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🦄</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-white/80">Misi 5</span>
+            </div>
+            <p class="font-display font-bold text-sm sm:text-base mt-1 leading-tight">Taman Keajaiban</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- MISI 2: KASTEL PENGETAHUAN – PENGERTIAN PELUANG -->
+      <div id="mission-panel-2" class="mission-panel card-fairy p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b-2 border-pink-100 pb-4">
+          <div>
+            <span class="bg-pink-200 text-pink-950 font-display font-bold text-xs px-3 py-1 rounded-full">🏰 MISI 2: KASTEL PENGETAHUAN</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-purple-950 mt-1">Pengertian Peluang</h2>
+          </div>
+          <span class="text-4xl">🪙✨</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div class="space-y-4">
+            <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-5">
+              <h3 class="font-display font-bold text-lg text-pink-700 mb-1.5">✨ Apa itu Peluang?</h3>
+              <p class="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed">
+                <strong>Peluang</strong> adalah ukuran kemungkinan terjadinya suatu kejadian dalam sebuah percobaan.
+              </p>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+              <h3 class="font-display font-bold text-lg text-amber-800 mb-1.5">🪙 Contoh dalam Kehidupan Sehari-hari</h3>
+              <p class="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed">
+                Ketika melempar koin ajaib, terdapat <strong>dua kemungkinan hasil</strong>, yaitu sisi <strong>Angka (Mahkota)</strong> atau sisi <strong>Gambar (Bintang)</strong>. Masing-masing memiliki kemungkinan 1 dari 2 sisi.
+              </p>
+            </div>
+
+            <!-- Contoh Soal Kastel: Diketahui, Ditanya, Jawab -->
+            <div class="bg-white border-2 border-pink-300 rounded-2xl p-4 sm:p-5 shadow-sm space-y-1.5 text-xs sm:text-sm">
+              <span class="inline-block bg-pink-500 text-white font-display font-bold px-3 py-0.5 rounded-full">📝 Contoh Soal Kastel</span>
+              <p class="font-bold text-purple-950 pt-1">Sebuah koin dilempar satu kali. Berapa peluang muncul sisi Angka?</p>
+              <p class="text-slate-700"><strong>Diketahui:</strong> Ada 2 sisi seimbang (Angka &amp; Gambar), sisi Angka = 1.</p>
+              <p class="text-slate-700"><strong>Ditanya:</strong> Peluang muncul sisi Angka?</p>
+              <p class="font-bold text-pink-700"><strong>Jawab:</strong> Karena 1 dari 2 sisi yang mungkin, peluangnya adalah 1/2 (0,5 atau 50%).</p>
+            </div>
+          </div>
+
+          <!-- Ilustrasi Koin Ajaib Dua Sisi Berbeda + Simulasi Lempar Koin -->
+          <div class="bg-gradient-to-br from-amber-50 via-pink-50 to-purple-50 border-3 border-amber-200 rounded-3xl p-5 text-center space-y-4">
+            <h3 class="font-display font-bold text-lg text-purple-950">🪙 Koin Ajaib Dua Sisi Kerajaan</h3>
+
+            <div class="flex items-center justify-center gap-6">
+              <!-- Sisi 1: Angka Mahkota -->
+              <div class="bg-white p-3 rounded-2xl border-2 border-amber-300 shadow-sm w-32">
+                <svg class="w-16 h-16 mx-auto" viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="40" r="34" fill="#FDE047" stroke="#D97706" stroke-width="4"/>
+                  <circle cx="40" cy="40" r="27" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/>
+                  <path d="M24 48L28 30L35 40L40 26L45 40L52 30L56 48H24Z" fill="#F59E0B" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-display font-bold text-xs sm:text-sm text-amber-900 mt-1.5 block">Sisi Angka (Mahkota)</span>
+              </div>
+
+              <!-- Sisi 2: Gambar Bintang -->
+              <div class="bg-white p-3 rounded-2xl border-2 border-pink-300 shadow-sm w-32">
+                <svg class="w-16 h-16 mx-auto" viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="40" r="34" fill="#FBCFE8" stroke="#DB2777" stroke-width="4"/>
+                  <circle cx="40" cy="40" r="27" stroke="#F472B6" stroke-width="2" stroke-dasharray="4 3"/>
+                  <path d="M40 20L45.5 32.5L59 34L48.8 43.2L51.8 56.5L40 49.5L28.2 56.5L31.2 43.2L21 34L34.5 32.5L40 20Z" fill="#EC4899" stroke="#831843" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-display font-bold text-xs sm:text-sm text-pink-900 mt-1.5 block">Sisi Gambar (Bintang)</span>
+              </div>
+            </div>
+
+            <!-- Simulasi Interaktif Lempar Koin -->
+            <div class="bg-white/95 rounded-2xl p-3.5 border-2 border-purple-200 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 text-left">
+                <div id="sim-coin-badge" class="w-12 h-12 rounded-full bg-amber-300 border-2 border-amber-600 flex items-center justify-center text-2xl shadow">🪙</div>
+                <div>
+                  <span class="text-xs font-extrabold text-purple-700 block">Coba Lempar Koin Ajaib:</span>
+                  <span id="sim-coin-result" class="font-display font-bold text-sm text-slate-700">Tekan tombol di kanan!</span>
+                </div>
+              </div>
+              <button onclick="tossMagicCoin()" class="btn-magic bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full">
+                Lempar Koin ✨
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-4 border-t-2 border-pink-100">
+          <button onclick="openMaterialMission(3)" class="btn-magic bg-emerald-400 hover:bg-emerald-500 text-white font-display font-bold px-6 py-3 rounded-full border-2 border-white">
+            Lanjut ke Misi 3: Hutan Misteri 🌳 ➡️
+          </button>
+        </div>
+      </div>
+
+      <!-- MISI 3: HUTAN MISTERI – RUANG SAMPEL DAN TITIK SAMPEL -->
+      <div id="mission-panel-3" class="mission-panel hidden card-fairy p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b-2 border-emerald-100 pb-4">
+          <div>
+            <span class="bg-emerald-200 text-emerald-950 font-display font-bold text-xs px-3 py-1 rounded-full">🌳 MISI 3: HUTAN MISTERI</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-purple-950 mt-1">Ruang Sampel & Titik Sampel</h2>
+          </div>
+          <span class="text-4xl">🎲🦋</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5">
+            <h3 class="font-display font-bold text-lg text-emerald-800 mb-1">🌿 Ruang Sampel (S)</h3>
+            <p class="text-sm sm:text-base font-semibold text-slate-700">
+              <strong>Ruang sampel</strong> adalah seluruh kemungkinan hasil dari suatu percobaan. Banyak anggotanya ditulis <strong>n(S)</strong>.
+            </p>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5">
+            <h3 class="font-display font-bold text-lg text-sky-800 mb-1">✨ Titik Sampel</h3>
+            <p class="text-sm sm:text-base font-semibold text-slate-700">
+              <strong>Titik sampel</strong> adalah setiap anggota individual dari ruang sampel tersebut.
+            </p>
+          </div>
+        </div>
+
+        <!-- Contoh & Ilustrasi Dadu Ajaib dengan Angka Bercahaya -->
+        <div class="bg-gradient-to-br from-purple-900 via-indigo-900 to-purple-950 text-white rounded-3xl p-6 border-4 border-purple-300 shadow-lg space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="bg-amber-300 text-amber-950 font-display font-bold text-xs px-3 py-1 rounded-full">🎲 Dadu Ajaib Hutan Misteri</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-amber-200 mt-1">Contoh: Sebuah dadu dilempar satu kali</h3>
+            </div>
+            <button onclick="rollGlowingDice()" class="btn-magic bg-gradient-to-r from-amber-300 to-yellow-400 text-amber-950 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full">
+              Lempar Dadu Bercahaya 🎲
+            </button>
+          </div>
+
+          <!-- 6 Angka Bercahaya (Sorotan Angka Ganjil A = {1, 3, 5}) -->
+          <div class="grid grid-cols-6 gap-2.5 sm:gap-4 max-w-xl mx-auto">
+            <div class="dice-glow-cell aspect-square rounded-2xl bg-amber-300/25 border-2 border-amber-300 shadow-[0_0_16px_rgba(253,224,71,0.65)] flex flex-col items-center justify-center">
+              <span class="font-display font-bold text-2xl sm:text-3xl text-amber-200">1</span>
+              <span class="text-[10px] font-extrabold text-amber-300">Ganjil</span>
+            </div>
+            <div class="dice-glow-cell aspect-square rounded-2xl bg-white/10 border-2 border-purple-300/40 flex flex-col items-center justify-center">
+              <span class="font-display font-bold text-2xl sm:text-3xl text-purple-100">2</span>
+              <span class="text-[10px] font-bold text-purple-300">Genap</span>
+            </div>
+            <div class="dice-glow-cell aspect-square rounded-2xl bg-amber-300/25 border-2 border-amber-300 shadow-[0_0_16px_rgba(253,224,71,0.65)] flex flex-col items-center justify-center">
+              <span class="font-display font-bold text-2xl sm:text-3xl text-amber-200">3</span>
+              <span class="text-[10px] font-extrabold text-amber-300">Ganjil</span>
+            </div>
+            <div class="dice-glow-cell aspect-square rounded-2xl bg-white/10 border-2 border-purple-300/40 flex flex-col items-center justify-center">
+              <span class="font-display font-bold text-2xl sm:text-3xl text-purple-100">4</span>
+              <span class="text-[10px] font-bold text-purple-300">Genap</span>
+            </div>
+            <div class="dice-glow-cell aspect-square rounded-2xl bg-amber-300/25 border-2 border-amber-300 shadow-[0_0_16px_rgba(253,224,71,0.65)] flex flex-col items-center justify-center">
+              <span class="font-display font-bold text-2xl sm:text-3xl text-amber-200">5</span>
+              <span class="text-[10px] font-extrabold text-amber-300">Ganjil</span>
+            </div>
+            <div class="dice-glow-cell aspect-square rounded-2xl bg-white/10 border-2 border-purple-300/40 flex flex-col items-center justify-center">
+              <span class="font-display font-bold text-2xl sm:text-3xl text-purple-100">6</span>
+              <span class="text-[10px] font-bold text-purple-300">Genap</span>
+            </div>
+          </div>
+
+          <div id="glowing-dice-status" class="text-center text-sm font-bold text-sky-200 bg-white/10 py-2 px-4 rounded-xl">
+            ✨ Klik tombol di atas untuk melempar Dadu Ajaib Hutan Misteri!
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base">
+            <div class="bg-white/15 rounded-2xl p-4 border border-purple-300/40">
+              <span class="font-display font-bold text-sky-200 block">📦 Ruang Sampel (S):</span>
+              <p class="font-bold mt-1">S = {1, 2, 3, 4, 5, 6}</p>
+              <p class="text-sky-200 text-xs sm:text-sm mt-0.5">Banyak anggota ruang sampel <strong>n(S) = 6</strong></p>
+            </div>
+            <div class="bg-amber-400/20 rounded-2xl p-4 border border-amber-300/60">
+              <span class="font-display font-bold text-amber-200 block">🌟 Kejadian Angka Ganjil (A):</span>
+              <p class="font-bold mt-1">A = {1, 3, 5}</p>
+              <p class="text-amber-200 text-xs sm:text-sm mt-0.5">Banyak titik sampel kejadian A: <strong>n(A) = 3</strong></p>
+            </div>
+          </div>
+
+          <!-- Contoh Soal Hutan Ajaib: Diketahui, Ditanya, Jawab -->
+          <div class="bg-white/95 text-slate-800 rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 space-y-1 text-xs sm:text-sm">
+            <span class="inline-block bg-emerald-600 text-white font-display font-bold px-3 py-0.5 rounded-full">📝 Contoh Soal Hutan Ajaib</span>
+            <p class="font-bold text-purple-950 pt-1">Tentukan ruang sampel (S), titik sampel kejadian angka prima (P), dan banyak anggotanya pada pelemparan satu dadu!</p>
+            <p><strong>Diketahui:</strong> Dadu bersisi 6 dengan angka 1 sampai 6.</p>
+            <p><strong>Ditanya:</strong> S, n(S), titik sampel P (angka prima), dan n(P)?</p>
+            <p class="font-bold text-emerald-800"><strong>Jawab:</strong> S = {1, 2, 3, 4, 5, 6} dengan n(S) = 6; P = {2, 3, 5} dengan n(P) = 3.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between gap-3 pt-4 border-t-2 border-emerald-100">
+          <button onclick="openMaterialMission(2)" class="btn-magic bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold px-5 py-3 rounded-full">
+            ⬅️ Misi 2
+          </button>
+          <button onclick="openMaterialMission(4)" class="btn-magic bg-purple-500 hover:bg-purple-600 text-white font-display font-bold px-6 py-3 rounded-full border-2 border-white">
+            Lanjut ke Misi 4: Menara Sihir 🪄 ➡️
+          </button>
+        </div>
+      </div>
+
+      <!-- MISI 4: MENARA SIHIR – RUMUS PELUANG & ANIMASI BERTAHAP -->
+      <div id="mission-panel-4" class="mission-panel hidden card-fairy p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b-2 border-purple-100 pb-4">
+          <div>
+            <span class="bg-purple-200 text-purple-950 font-display font-bold text-xs px-3 py-1 rounded-full">🪄 MISI 4: MENARA SIHIR</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-purple-950 mt-1">Rumus Peluang</h2>
+          </div>
+          <span class="text-4xl">🔮✨</span>
+        </div>
+
+        <!-- Kotak Rumus -->
+        <div class="bg-gradient-to-r from-purple-100 via-pink-100 to-amber-100 border-4 border-white rounded-3xl p-6 text-center shadow-md">
+          <p class="font-display font-bold text-sm uppercase tracking-wider text-purple-800 mb-2">Rumus Peluang Kejadian A</p>
+          <div class="inline-flex items-center justify-center gap-4 bg-white px-8 py-4 rounded-2xl shadow-sm border-2 border-purple-200">
+            <span class="font-display font-bold text-2xl sm:text-4xl text-purple-950">P(A) =</span>
+            <div class="flex flex-col items-center font-display font-bold text-2xl sm:text-4xl">
+              <span class="text-pink-600 border-b-4 border-purple-950 px-3 pb-1">n(A)</span>
+              <span class="text-sky-600 px-3 pt-1">n(S)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 text-left">
+            <div class="bg-white/95 p-3.5 rounded-2xl border-2 border-purple-200">
+              <span class="font-display font-bold text-purple-800 text-lg block">P(A)</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-600">Peluang kejadian A</span>
+            </div>
+            <div class="bg-white/95 p-3.5 rounded-2xl border-2 border-pink-200">
+              <span class="font-display font-bold text-pink-600 text-lg block">n(A)</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-600">Banyak hasil yang diharapkan</span>
+            </div>
+            <div class="bg-white/95 p-3.5 rounded-2xl border-2 border-sky-200">
+              <span class="font-display font-bold text-sky-600 text-lg block">n(S)</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-600">Banyak seluruh kemungkinan hasil</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contoh Soal dengan Penyelesaian Bertahap Tongkat Sihir -->
+        <div class="bg-amber-50/90 border-3 border-amber-200 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="bg-amber-400 text-amber-950 font-display font-bold text-xs px-3 py-1 rounded-full">📝 CONTOH SOAL MENARA SIHIR</span>
+            <button id="wand-step-btn" onclick="revealNextSpellStep()" class="btn-magic bg-gradient-to-r from-purple-500 to-pink-500 text-white font-display font-bold text-xs sm:text-sm px-4 py-2 rounded-full border-2 border-white">
+              Ayunkan Tongkat Sihir Luna ✨ (Langkah 1/4)
+            </button>
+          </div>
+
+          <p class="font-display font-bold text-lg sm:text-xl text-purple-950">
+            "Sebuah dadu dilempar satu kali. Berapakah peluang muncul angka genap?"
+          </p>
+
+          <div class="space-y-3 text-sm sm:text-base">
+            <!-- Tahap 1: Diketahui -->
+            <div id="spell-step-1" class="bg-white rounded-2xl p-4 border-2 border-purple-200 transition-all">
+              <span class="font-display font-bold text-purple-700 block">✨ Langkah 1 — Diketahui:</span>
+              <p class="font-semibold text-slate-700 mt-1">
+                S = {1, 2, 3, 4, 5, 6} → <strong>n(S) = 6</strong><br/>
+                A = {2, 4, 6} → <strong>n(A) = 3</strong>
+              </p>
+            </div>
+
+            <!-- Tahap 2: Ditanya -->
+            <div id="spell-step-2" class="hidden bg-white rounded-2xl p-4 border-2 border-sky-200 page-enter">
+              <span class="font-display font-bold text-sky-700 block">❓ Langkah 2 — Ditanya:</span>
+              <p class="font-semibold text-slate-700 mt-1">Berapakah <strong>P(A)</strong>?</p>
+            </div>
+
+            <!-- Tahap 3: Jawab -->
+            <div id="spell-step-3" class="hidden bg-white rounded-2xl p-4 border-2 border-pink-200 page-enter">
+              <span class="font-display font-bold text-pink-600 block">🪄 Langkah 3 — Jawab:</span>
+              <div class="font-bold text-slate-800 mt-1 space-y-1">
+                <p>P(A) = n(A) / n(S)</p>
+                <p>P(A) = 3/6</p>
+                <p class="text-pink-600 text-lg">P(A) = 1/2</p>
+              </div>
+            </div>
+
+            <!-- Tahap 4: Kesimpulan -->
+            <div id="spell-step-4" class="hidden bg-emerald-100 rounded-2xl p-4 border-2 border-emerald-400 page-enter">
+              <span class="font-display font-bold text-emerald-900 block">🌟 Langkah 4 — Kesimpulan:</span>
+              <p class="font-bold text-emerald-950 mt-1">
+                Jadi, peluang muncul angka genap adalah <strong>1/2</strong> atau <strong>50%</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between gap-3 pt-4 border-t-2 border-purple-100">
+          <button onclick="openMaterialMission(3)" class="btn-magic bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold px-5 py-3 rounded-full">
+            ⬅️ Misi 3
+          </button>
+          <button onclick="openMaterialMission(5)" class="btn-magic bg-sky-400 hover:bg-sky-500 text-white font-display font-bold px-6 py-3 rounded-full border-2 border-white">
+            Lanjut ke Misi 5: Taman Keajaiban 🦄 ➡️
+          </button>
+        </div>
+      </div>
+
+      <!-- MISI 5: TAMAN KEAJAIBAN – JENIS-JENIS KEJADIAN (PERI LUNA, NAGA BUBU, UNICORN MOCHI) -->
+      <div id="mission-panel-5" class="mission-panel hidden card-fairy p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b-2 border-sky-100 pb-4">
+          <div>
+            <span class="bg-sky-200 text-sky-950 font-display font-bold text-xs px-3 py-1 rounded-full">🦄 MISI 5: TAMAN KEAJAIBAN</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-purple-950 mt-1">Jenis-Jenis Kejadian</h2>
+          </div>
+          <span class="text-4xl">🧚‍♀️🐉🦄</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- 1. Kejadian Pasti oleh Peri Luna -->
+          <div class="bg-emerald-50 border-3 border-emerald-300 rounded-3xl p-5 flex flex-col items-center text-center shadow-sm">
+            <!-- SVG Peri Luna -->
+            <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100" fill="none">
+              <ellipse cx="22" cy="54" rx="14" ry="9" transform="rotate(-20 22 54)" fill="#BAE6FD" stroke="#38BDF8" stroke-width="2"/>
+              <ellipse cx="78" cy="54" rx="14" ry="9" transform="rotate(20 78 54)" fill="#BAE6FD" stroke="#38BDF8" stroke-width="2"/>
+              <circle cx="50" cy="54" r="26" fill="#F472B6" stroke="#4C1D95" stroke-width="2.5"/>
+              <ellipse cx="50" cy="57" rx="20" ry="18" fill="#FFF1E6" stroke="#4C1D95" stroke-width="2.5"/>
+              <path d="M36 39L42 29L46 37L50 26L54 37L58 29L64 39Z" fill="#FDE047" stroke="#D97706" stroke-width="2"/>
+              <circle cx="42" cy="55" r="3.5" fill="#3B2F63"/>
+              <circle cx="58" cy="55" r="3.5" fill="#3B2F63"/>
+              <path d="M46 63C48 66 52 66 54 63" stroke="#4C1D95" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="bg-emerald-500 text-white font-display font-bold text-xs px-3 py-1 rounded-full mb-1">🧚‍♀️ Peri Luna • Peluang = 1</span>
+            <h3 class="font-display font-bold text-xl text-emerald-950 mb-1.5">1. Kejadian Pasti</h3>
+            <p class="text-sm font-semibold text-slate-700 leading-relaxed">
+              Kejadian yang <strong>selalu terjadi</strong> dan memiliki peluang <strong>1</strong>.
+            </p>
+            <div class="mt-3 bg-white/95 p-3 rounded-xl border border-emerald-200 text-xs font-bold text-emerald-900 w-full">
+              Contoh: Saat melempar dadu biasa, hasilnya pasti salah satu angka 1 sampai 6.
+            </div>
+          </div>
+
+          <!-- 2. Kejadian Mustahil oleh Naga Kecil Bubu -->
+          <div class="bg-rose-50 border-3 border-rose-300 rounded-3xl p-5 flex flex-col items-center text-center shadow-sm">
+            <!-- SVG Naga Kecil Bubu -->
+            <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100" fill="none">
+              <!-- Sayap Naga Kecil -->
+              <path d="M24 56L10 44L18 64L24 56Z" fill="#FDBA74" stroke="#9A3412" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M76 56L90 44L82 64L76 56Z" fill="#FDBA74" stroke="#9A3412" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Tanduk & Duri -->
+              <polygon points="36,34 32,20 44,30" fill="#FDE047" stroke="#9A3412" stroke-width="2"/>
+              <polygon points="64,34 68,20 56,30" fill="#FDE047" stroke="#9A3412" stroke-width="2"/>
+              <!-- Kepala Naga Kawaii -->
+              <ellipse cx="50" cy="56" rx="25" ry="22" fill="#86EFAC" stroke="#166534" stroke-width="2.5"/>
+              <ellipse cx="50" cy="63" rx="16" ry="11" fill="#DCFCE7"/>
+              <circle cx="41" cy="51" r="3.5" fill="#14532D"/>
+              <circle cx="59" cy="51" r="3.5" fill="#14532D"/>
+              <circle cx="45" cy="61" r="2" fill="#166534"/>
+              <circle cx="55" cy="61" r="2" fill="#166534"/>
+              <path d="M45 68C48 70 52 70 55 68" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="bg-rose-500 text-white font-display font-bold text-xs px-3 py-1 rounded-full mb-1">🐉 Naga Bubu • Peluang = 0</span>
+            <h3 class="font-display font-bold text-xl text-rose-950 mb-1.5">2. Kejadian Mustahil</h3>
+            <p class="text-sm font-semibold text-slate-700 leading-relaxed">
+              Kejadian yang <strong>tidak mungkin terjadi</strong> dan memiliki peluang <strong>0</strong>.
+            </p>
+            <div class="mt-3 bg-white/95 p-3 rounded-xl border border-rose-200 text-xs font-bold text-rose-900 w-full">
+              Contoh: Mendapatkan angka 8 dari sebuah dadu biasa.
+            </div>
+          </div>
+
+          <!-- 3. Kejadian Mungkin oleh Unicorn Mochi -->
+          <div class="bg-purple-50 border-3 border-purple-300 rounded-3xl p-5 flex flex-col items-center text-center shadow-sm">
+            <!-- SVG Unicorn Mochi -->
+            <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100" fill="none">
+              <!-- Cula Emas Unicorn -->
+              <polygon points="50,12 43,34 57,34" fill="#FDE047" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Telinga -->
+              <polygon points="34,36 28,22 42,32" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5"/>
+              <polygon points="66,36 72,22 58,32" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5"/>
+              <!-- Kepala Unicorn Putih Kawaii -->
+              <ellipse cx="50" cy="56" rx="24" ry="22" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5"/>
+              <!-- Surai Pastel -->
+              <circle cx="38" cy="36" r="7" fill="#F472B6"/>
+              <circle cx="50" cy="34" r="7" fill="#C084FC"/>
+              <circle cx="62" cy="36" r="7" fill="#38BDF8"/>
+              <circle cx="41" cy="55" r="3.5" fill="#3B2F63"/>
+              <circle cx="59" cy="55" r="3.5" fill="#3B2F63"/>
+            <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3.5 text-xs font-bold text-purple-900 w-full">
+              Contoh: Mendapatkan angka 6 saat melempar dadu.
+            </div>
+          </div>
+        </div>
+
+        <!-- Contoh Soal Taman Unicorn: Diketahui, Ditanya, Jawab -->
+        <div class="bg-gradient-to-r from-emerald-50 via-rose-50 to-purple-50 border-2 border-purple-200 rounded-2xl p-4 sm:p-5 space-y-1 text-xs sm:text-sm">
+          <span class="inline-block bg-purple-600 text-white font-display font-bold px-3 py-0.5 rounded-full">📝 Contoh Soal Taman Unicorn</span>
+          <p class="font-bold text-purple-950 pt-1">Sebuah kantong berisi 4 apel ajaib. Tentukan jenis kejadian dan nilai peluang terambilnya: (a) buah dari kantong, (b) pisang, dan (c) apel nomor 2!</p>
+          <p class="text-slate-700"><strong>Diketahui:</strong> Isi kantong seluruhnya adalah 4 apel bernomor 1–4.</p>
+          <p class="text-slate-700"><strong>Ditanya:</strong> Jenis kejadian dan nilai peluang untuk (a), (b), dan (c)?</p>
+          <p class="font-bold text-purple-900"><strong>Jawab:</strong> (a) Kejadian Pasti, peluang = 1; (b) Kejadian Mustahil, peluang = 0; (c) Kejadian Mungkin, peluang = 1/4 (di antara 0 dan 1).</p>
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t-2 border-sky-100">
+          <button onclick="openMaterialMission(4)" class="btn-magic bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold px-5 py-3 rounded-full">
+            ⬅️ Misi 4
+          </button>
+          <button onclick="navigateTo('kuis')" class="btn-magic bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-full border-2 border-white shadow-lg">
+            Hadapi Tantangan Peri Luna 🪄⭐
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TANTANGAN PERI LUNA: 10 SOAL + SIHIR PENGUBAH JAWABAN
+         ========================================================= -->
+    <section id="page-kuis" class="page-section hidden page-enter">
+      <div class="card-fairy p-5 sm:p-8 space-y-6 relative overflow-hidden">
+        <!-- Header HUD Tantangan -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-purple-100 pb-4">
+          <div>
+            <span id="quiz-section-badge" class="inline-block bg-pink-200 text-pink-950 font-display font-bold text-xs px-3 py-1 rounded-full mb-1">
+              🌷 A. Benar atau Salah
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-purple-950">
+              🪄 Tantangan Peri Luna
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="bg-purple-100 px-3.5 py-1.5 rounded-2xl text-center">
+              <span class="text-[11px] font-bold text-purple-700 block">Progres Soal</span>
+              <span id="quiz-progress-text" class="font-display font-bold text-base sm:text-lg text-purple-950">1 / 10</span>
+            </div>
+            <div class="bg-amber-100 px-3.5 py-1.5 rounded-2xl text-center border-2 border-amber-300">
+              <span class="text-[11px] font-bold text-amber-800 block">Skor & Bintang</span>
+              <span id="quiz-live-score" class="font-display font-bold text-base sm:text-lg text-amber-950">0 (0 ⭐)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Bintang 10 Soal -->
+        <div id="quiz-star-track" class="grid grid-cols-10 gap-1.5 sm:gap-2"></div>
+
+        <!-- Area Soal Interaktif -->
+        <div id="quiz-question-area" class="space-y-5 relative">
+          <!-- Berkas Cahaya Tongkat Sihir (Muncul saat Peri Luna menyihir jawaban salah) -->
+          <div id="luna-spell-beam" class="hidden pointer-events-none my-2 bg-gradient-to-r from-amber-300 via-pink-300 to-emerald-300 text-purple-950 font-display font-bold text-center text-xs sm:text-sm py-2 px-4 rounded-full border-2 border-white shadow-lg">
+            🪄✨ TRA-LA-LA! Sihir Pengetahuan Peri Luna Mengubah Jawaban Salah Menjadi Benar! ✨🪄
+          </div>
+
+          <!-- Kartu Pertanyaan -->
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 border-3 border-purple-200 rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="quiz-number-pill" class="bg-purple-600 text-white font-display font-bold text-xs px-3 py-1 rounded-full">Soal 1</span>
+              <span class="text-xs font-extrabold text-pink-600">+10 Poin jika Benar</span>
+            </div>
+            <p id="quiz-question-text" class="font-display font-semibold text-lg sm:text-2xl text-purple-950 leading-relaxed">
+              Memuat soal...
+            </p>
+          </div>
+
+          <!-- Grid Pilihan Jawaban -->
+          <div id="quiz-options-grid" class="grid grid-cols-1 gap-3.5"></div>
+
+          <!-- Kotak Dialog Sihir & Penjelasan Peri Luna -->
+          <div id="quiz-feedback-panel" class="hidden rounded-3xl p-5 border-3 transition-all">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-3.5 text-center sm:text-left">
+              <div id="feedback-fairy-icon" class="text-4xl sm:text-5xl animate-fairy">🧚‍♀️</div>
+              <div class="flex-1 space-y-1.5">
+                <span id="feedback-badge" class="inline-block font-display font-bold text-xs px-3 py-0.5 rounded-full"></span>
+                <h3 id="feedback-dialogue" class="font-display font-bold text-base sm:text-lg leading-snug"></h3>
+                <p id="feedback-explanation" class="text-sm sm:text-base font-bold leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button id="quiz-next-button" onclick="goToNextQuestion()" class="btn-magic bg-purple-600 hover:bg-purple-700 text-white font-display font-bold px-6 py-3 rounded-full border-2 border-white">
+                Soal Berikutnya ➡️
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. TAMAN REFLEKSI (REFLEKSI PEMBELAJARAN)
+         ========================================================= -->
+    <section id="page-refleksi" class="page-section hidden page-enter space-y-6">
+      <div class="card-fairy p-6 sm:p-8 space-y-6 relative overflow-hidden">
+        <div class="text-center border-b-2 border-pink-100 pb-5">
+          <span class="inline-block bg-emerald-100 text-emerald-900 font-display font-bold text-xs px-3.5 py-1 rounded-full mb-2">
+            🌸🦋 Taman Refleksi Negeri Dongeng
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-purple-950">
+            🌈 TAMAN REFLEKSI
+          </h2>
+          <p class="text-sm sm:text-base font-bold text-slate-600 mt-1">
+            Beristirahatlah sejenak di taman bunga bersama Peri Luna dan tuliskan pengalaman belajarmu!
+          </p>
+        </div>
+
+        <!-- Pilihan Ekspresi Interaktif -->
+        <div class="bg-amber-50/90 border-3 border-amber-200 rounded-3xl p-5">
+          <h3 class="font-display font-bold text-lg text-purple-950 text-center mb-4">
+            Pilih ekspresi yang menggambarkan pemahamanmu hari ini:
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button type="button" onclick="chooseExpression(this, '😍 Sangat memahami.')" class="expr-btn btn-magic bg-white border-2 border-amber-200 p-3.5 rounded-2xl text-center hover:bg-amber-100">
+              <span class="text-3xl sm:text-4xl block mb-1">😍</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-purple-950">Sangat memahami.</span>
+            </button>
+            <button type="button" onclick="chooseExpression(this, '😊 Memahami.')" class="expr-btn btn-magic bg-white border-2 border-amber-200 p-3.5 rounded-2xl text-center hover:bg-amber-100">
+              <span class="text-3xl sm:text-4xl block mb-1">😊</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-purple-950">Memahami.</span>
+            </button>
+            <button type="button" onclick="chooseExpression(this, '😐 Cukup memahami.')" class="expr-btn btn-magic bg-white border-2 border-amber-200 p-3.5 rounded-2xl text-center hover:bg-amber-100">
+              <span class="text-3xl sm:text-4xl block mb-1">😐</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-purple-950">Cukup memahami.</span>
+            </button>
+            <button type="button" onclick="chooseExpression(this, '😥 Masih membutuhkan bantuan.')" class="expr-btn btn-magic bg-white border-2 border-amber-200 p-3.5 rounded-2xl text-center hover:bg-amber-100">
+              <span class="text-3xl sm:text-4xl block mb-1">😥</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-purple-950">Masih membutuhkan bantuan.</span>
+            </button>
+          </div>
+          <p id="expression-status" class="text-center text-xs font-extrabold text-amber-800 mt-3">Klik salah satu ekspresi di atas!</p>
+        </div>
+
+        <!-- 5 Pertanyaan Refleksi -->
+        <form onsubmit="submitReflection(event)" class="space-y-4">
+          <div class="bg-pink-50/75 border-2 border-pink-200 rounded-2xl p-4">
+            <label for="q-ref-1" class="font-display font-bold text-base text-purple-950 block mb-1.5">
+              1. Apa hal baru yang kamu pelajari dari petualangan dunia peluang?
+            </label>
+            <textarea id="q-ref-1" rows="2" placeholder="Tuliskan jawabanmu di sini..." class="w-full rounded-xl border-2 border-pink-200 p-3 text-sm font-semibold focus:outline-none focus:border-pink-400 bg-white"></textarea>
+        <!-- 4 Pertanyaan Refleksi Inti -->
+        <form onsubmit="submitReflection(event)" class="space-y-4">
+          <div class="bg-pink-50/75 border-2 border-pink-200 rounded-2xl p-4">
+            <label for="q-ref-1" class="font-display font-bold text-base text-purple-950 block mb-1.5">
+              1. Apa yang kamu pelajari?
+            </label>
+            <textarea id="q-ref-1" rows="2" placeholder="Tuliskan jawabanmu di sini..." class="w-full rounded-xl border-2 border-pink-200 p-3 text-sm font-semibold focus:outline-none focus:border-pink-400 bg-white"></textarea>
+          </div>
+
+          <div class="bg-sky-50/75 border-2 border-sky-200 rounded-2xl p-4">
+            <label for="q-ref-2" class="font-display font-bold text-base text-purple-950 block mb-1.5">
+              2. Materi apa yang paling mudah dipahami?
+            </label>
+            <textarea id="q-ref-2" rows="2" placeholder="Tuliskan jawabanmu di sini..." class="w-full rounded-xl border-2 border-sky-200 p-3 text-sm font-semibold focus:outline-none focus:border-sky-400 bg-white"></textarea>
+          </div>
+
+          <div class="bg-purple-50/75 border-2 border-purple-200 rounded-2xl p-4">
+            <label for="q-ref-3" class="font-display font-bold text-base text-purple-950 block mb-1.5">
+              3. Apa yang masih membingungkan?
+            </label>
+            <textarea id="q-ref-3" rows="2" placeholder="Tuliskan jawabanmu di sini..." class="w-full rounded-xl border-2 border-purple-200 p-3 text-sm font-semibold focus:outline-none focus:border-purple-400 bg-white"></textarea>
+          </div>
+
+          <div class="bg-emerald-50/75 border-2 border-emerald-200 rounded-2xl p-4">
+            <label for="q-ref-4" class="font-display font-bold text-base text-purple-950 block mb-1.5">
+              4. Bagaimana penerapan peluang dalam kehidupan sehari-hari?
+            </label>
+            <textarea id="q-ref-4" rows="2" placeholder="Tuliskan jawabanmu di sini..." class="w-full rounded-xl border-2 border-emerald-200 p-3 text-sm font-semibold focus:outline-none focus:border-emerald-400 bg-white"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="navigateTo('kuis')" class="btn-magic bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold px-5 py-3 rounded-full">
+              ⬅️ Kembali ke Tantangan
+            </button>
+            <button type="submit" class="btn-magic bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-600 text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-full border-2 border-white shadow-lg">
+              Simpan Catatan ke Buku Sihir ✨
+            </button>
+          </div>
+        </form>
+
+        <!-- Ringkasan Refleksi Tersimpan -->
+        <div id="reflection-saved-box" class="hidden bg-purple-50 border-3 border-purple-300 rounded-3xl p-5 space-y-4 page-enter">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="bg-emerald-500 text-white font-display font-bold text-xs px-3 py-1 rounded-full">✅ Catatan Refleksi Tersimpan di Buku Sihir!</span>
+            <span id="saved-expression-badge" class="font-display font-bold text-sm text-purple-900"></span>
+          </div>
+          <div id="reflection-saved-content" class="bg-white rounded-2xl p-4 border border-purple-200 text-sm space-y-1.5 text-slate-700"></div>
+          <div class="text-center pt-2">
+            <button onclick="navigateTo('akhir')" class="btn-magic bg-gradient-to-r from-amber-400 via-pink-500 to-purple-600 text-white font-display font-bold text-base sm:text-lg px-8 py-3.5 rounded-full border-2 border-white shadow-lg">
+              Masuk ke Kerajaan Harta Karun 👑💎
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. HALAMAN AKHIR: KERAJAAN HARTA KARUN
+         ========================================================= -->
+    <section id="page-akhir" class="page-section hidden page-enter">
+      <div class="card-fairy p-6 sm:p-10 text-center space-y-6 relative overflow-hidden bg-gradient-to-b from-white via-amber-50/60 to-pink-50/70">
+        <div class="inline-block bg-gradient-to-r from-amber-200 via-pink-200 to-purple-200 border-2 border-white px-5 py-1.5 rounded-full shadow-sm">
+          <span class="font-display font-bold text-xs sm:text-sm text-purple-950">👑 Kerajaan Harta Karun & Kristal Keberuntungan</span>
+        </div>
+
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-purple-950 leading-snug">
+          "SELAMAT! KAMU BERHASIL MENYELESAIKAN PETUALANGAN DUNIA PELUANG! 🧚‍♀️"
+        </h2>
+
+        <!-- Ilustrasi SVG Kastel Kerajaan Bermandikan Cahaya Pelangi & Peti Harta Karun Terbuka -->
+        <div class="max-w-md mx-auto">
+          <svg class="w-full h-auto drop-shadow-md" viewBox="0 0 360 210" fill="none">
+            <!-- Pelangi & Cahaya Kristal -->
+            <path d="M40 165C40 87.6801 102.68 25 180 25C257.32 25 320 87.6801 320 165" stroke="#F9A8D4" stroke-width="11" stroke-linecap="round"/>
+            <path d="M55 165C55 95.9644 110.964 40 180 40C249.036 40 305 95.9644 305 165" stroke="#FDE68A" stroke-width="11" stroke-linecap="round"/>
+            <path d="M70 165C70 104.249 119.249 55 180 55C240.751 55 290 104.249 290 165" stroke="#BAE6FD" stroke-width="11" stroke-linecap="round"/>
+            <polygon points="180,115 115,30 245,30" fill="#FDE047" opacity="0.45"/>
+
+            <!-- Peti Harta Karun Terbuka Berisi Kristal Keberuntungan -->
+            <path d="M110 102C110 76 250 76 250 102L240 118H120L110 102Z" fill="#B45309" stroke="#4C1D95" stroke-width="3.5"/>
+            <!-- Kristal Keberuntungan & Bintang -->
+            <polygon points="145,116 157,94 169,116 157,130" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/>
+            <polygon points="192,114 205,92 218,114 205,128" fill="#F472B6" stroke="#BE185D" stroke-width="2"/>
+            <path d="M180 56L187 72L204 74L191 86L194 103L180 94L166 103L169 86L156 74L173 72L180 56Z" fill="#FDE047" stroke="#EAB308" stroke-width="2.5"/>
+            <!-- Badan Peti -->
+            <rect x="115" y="115" width="130" height="68" rx="12" fill="#D97706" stroke="#4C1D95" stroke-width="3.5"/>
+            <rect x="115" y="115" width="130" height="15" fill="#FDE047" stroke="#4C1D95" stroke-width="3"/>
+            <rect x="166" y="120" width="28" height="24" rx="6" fill="#F59E0B" stroke="#4C1D95" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <!-- Kartu Sertifikat Hasil Petualangan -->
+        <div class="max-w-lg mx-auto bg-white border-4 border-amber-300 rounded-3xl p-6 shadow-lg space-y-4">
+          <div class="border-b-2 border-dashed border-amber-200 pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600 block">Sertifikat Petualang Negeri Dongeng</span>
+            <h3 id="final-player-name" class="font-display font-bold text-2xl sm:text-3xl text-purple-950 mt-0.5">Petualang Ajaib</h3>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+              <span class="text-xs font-bold text-amber-800 block">Total Skor</span>
+              <span id="final-total-score" class="font-display font-bold text-3xl text-amber-950">0</span>
+              <span class="text-[11px] font-bold text-amber-700 block">dari 100 Poin</span>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-600 block">Bintang Diperoleh:</span>
+              <span id="final-stars-text" class="font-display font-bold text-lg text-amber-600">0 Bintang ⭐</span>
+            </div>
+          </div>
+
+          <!-- Ringkasan Refleksi di Halaman Kemenangan -->
+          <div id="final-reflection-summary" class="bg-pink-50/80 border-2 border-pink-200 rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1 text-slate-700">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-pink-200">
+              <span class="font-display font-bold text-purple-950">🌷 Ringkasan Refleksi</span>
+              <span id="final-mood-badge" class="font-display font-bold text-pink-700">😊 Memahami.</span>
+            </div>
+            <p><strong>Yang dipelajari:</strong> <span id="final-ref-1">Belum diisi.</span></p>
+            <p><strong>Paling mudah:</strong> <span id="final-ref-2">Belum diisi.</span></p>
+            <p><strong>Masih membingungkan:</strong> <span id="final-ref-3">Belum diisi.</span></p>
+            <p><strong>Penerapan sehari-hari:</strong> <span id="final-ref-4">Belum diisi.</span></p>
+          </div>
+        </div>
+
+        <!-- 3 Tombol Navigasi Akhir -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+          <button onclick="navigateTo('beranda')" class="btn-magic bg-purple-600 hover:bg-purple-700 text-white font-display font-bold px-6 py-3.5 rounded-full border-2 border-white">
+            🏠 Kembali ke Beranda
+          </button>
+          <button onclick="restartWholeGame()" class="btn-magic bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold px-6 py-3.5 rounded-full border-2 border-white">
+            🔄 Main Lagi
+          </button>
+          <button onclick="openMaterialMission(2)" class="btn-magic bg-sky-400 hover:bg-sky-500 text-white font-display font-bold px-6 py-3.5 rounded-full border-2 border-white">
+            📖 Pelajari Materi
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 text-center py-4 px-4 text-xs sm:text-sm font-bold text-purple-950/75">
+    🧚‍♀️ The Magical Fairy Tale: Petualangan Dunia Peluang — Bersama Peri Luna, Unicorn Mochi, dan Naga Kecil Bubu
+  </footer>
+
+  <!-- =========================================================
+       SCRIPT LOGIKA GAME, SIHIR PENGUBAH JAWABAN & WEB AUDIO
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. EFEK SUARA WEB AUDIO API (KLIK, BENAR, SIHIR PERI, FANFARE)
+    // ---------------------------------------------------------
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const text = document.getElementById('sound-text');
+      const btn = document.getElementById('sound-toggle');
+
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        text.textContent = 'Suara On';
+        btn.className = 'btn-magic bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-400 text-emerald-950 px-3 py-1.5 rounded-full font-display font-semibold text-xs sm:text-sm flex items-center gap-1';
+        playSound('click');
+      } else {
+        icon.textContent = '🔇';
+        text.textContent = 'Suara Off';
+        btn.className = 'btn-magic bg-slate-200 border-2 border-slate-400 text-slate-700 px-3 py-1.5 rounded-full font-display font-semibold text-xs sm:text-sm flex items-center gap-1';
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'click') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(580, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'correct') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now + i * 0.07);
+            gain.gain.setValueAtTime(0.15, now + i * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.07);
+            osc.stop(now + i * 0.07 + 0.23);
+          });
+        } else if (type === 'magicSpell') {
+          // Suara tongkat sihir berkilau (ascending shimmer)
+          const notes = [440, 554.37, 659.25, 880, 1108.73, 1318.51];
+          notes.forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.065);
+            gain.gain.setValueAtTime(0.13, now + i * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.065);
+            osc.stop(now + i * 0.065 + 0.29);
+          });
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const start = now + i * 0.13;
+            osc.frequency.setValueAtTime(f, start);
+            gain.gain.setValueAtTime(0.18, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.36);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.37);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // ---------------------------------------------------------
+    // 2. DATA 10 SOAL TANTANGAN PERI LUNA (PERSIS SESUAI PROMPT)
+    // ---------------------------------------------------------
+    const quizData = [
+      // A. Benar atau Salah (5 Soal)
+      {
+        section: '🌷 A. Benar atau Salah',
+        type: 'tf',
+        question: 'Sebuah dadu memiliki enam titik sampel, yaitu 1, 2, 3, 4, 5, dan 6.',
+        correctAnswer: 'BENAR',
+        correctLabelText: 'BENAR',
+        explanation: 'Sebuah dadu kubus memiliki enam sisi bernomor 1, 2, 3, 4, 5, dan 6 sehingga memiliki enam titik sampel.'
+      },
+      {
+        section: '🌷 A. Benar atau Salah',
+        type: 'tf',
+        question: 'Peluang muncul angka 7 ketika melempar sebuah dadu biasa adalah 1/6.',
+        correctAnswer: 'SALAH',
+        correctLabelText: 'SALAH',
+        explanation: 'Jawaban yang benar adalah SALAH! Dadu biasa hanya memiliki angka 1 sampai 6, sehingga mustahil muncul angka 7 (peluangnya 0).'
+      },
+      {
+        section: '🌷 A. Benar atau Salah',
+        type: 'tf',
+        question: 'Peluang muncul sisi gambar ketika sebuah koin dilempar satu kali adalah 1/2.',
+        correctAnswer: 'BENAR',
+        correctLabelText: 'BENAR',
+        explanation: 'Sebuah koin memiliki dua sisi (angka dan gambar), sehingga peluang muncul sisi gambar adalah 1/2.'
+      },
+      {
+        section: '🌷 A. Benar atau Salah',
+        type: 'tf',
+        question: 'Peluang suatu kejadian pasti terjadi adalah 0.',
+        correctAnswer: 'SALAH',
+        correctLabelText: 'SALAH',
+        explanation: 'Jawaban yang benar adalah SALAH! Kejadian yang pasti terjadi memiliki peluang sebesar 1, sedangkan 0 adalah peluang kejadian mustahil.'
+      },
+      {
+        section: '🌷 A. Benar atau Salah',
+        type: 'tf',
+        question: 'Ruang sampel adalah kumpulan seluruh kemungkinan hasil dari suatu percobaan.',
+        correctAnswer: 'BENAR',
+        correctLabelText: 'BENAR',
+        explanation: 'Tepat sekali! Kumpulan seluruh kemungkinan hasil dari suatu percobaan disebut ruang sampel (S).'
+      },
+
+      // B. Pilihan Ganda (5 Soal)
+      {
+        section: '🦋 B. Pilihan Ganda',
+        type: 'mc',
+        question: 'Sebuah dadu dilempar satu kali. Peluang muncul angka 4 adalah ...',
+        options: [
+          { key: 'A', text: '1/2' },
+          { key: 'B', text: '1/3' },
+          { key: 'C', text: '1/6' },
+          { key: 'D', text: '1/4' }
+        ],
+        correctAnswer: 'C',
+        correctLabelText: 'C. 1/6',
+        explanation: 'Jawaban yang benar adalah C, yaitu 1/6! Karena sebuah dadu memiliki enam sisi dan hanya ada satu sisi bernomor 4.'
+      },
+      {
+        section: '🦋 B. Pilihan Ganda',
+        type: 'mc',
+        question: 'Sebuah koin memiliki dua sisi, yaitu angka dan gambar. Banyak anggota ruang sampelnya adalah ...',
+        options: [
+          { key: 'A', text: '1' },
+          { key: 'B', text: '2' },
+          { key: 'C', text: '3' },
+          { key: 'D', text: '4' }
+        ],
+        correctAnswer: 'B',
+        correctLabelText: 'B. 2',
+        explanation: 'Jawaban yang benar adalah B, yaitu 2! Karena ruang sampel koin adalah S = {Angka, Gambar}, sehingga n(S) = 2.'
+      },
+      {
+        section: '🦋 B. Pilihan Ganda',
+        type: 'mc',
+        question: 'Dalam sebuah kotak terdapat 3 bola merah dan 2 bola biru. Jika diambil satu bola secara acak, peluang mendapatkan bola merah adalah ...',
+        options: [
+          { key: 'A', text: '2/5' },
+          { key: 'B', text: '3/5' },
+          { key: 'C', text: '1/5' },
+          { key: 'D', text: '4/5' }
+        ],
+        correctAnswer: 'B',
+        correctLabelText: 'B. 3/5',
+        explanation: 'Jawaban yang benar adalah B, yaitu 3/5! Karena jumlah seluruh bola n(S) = 3 + 2 = 5 dan bola merah n(A) = 3, sehingga P(A) = 3/5.'
+      },
+      {
+        section: '🦋 B. Pilihan Ganda',
+        type: 'mc',
+        question: 'Peluang muncul angka genap saat melempar sebuah dadu adalah ...',
+        options: [
+          { key: 'A', text: '1/6' },
+          { key: 'B', text: '2/6' },
+          { key: 'C', text: '3/6' },
+          { key: 'D', text: '5/6' }
+        ],
+        correctAnswer: 'C',
+        correctLabelText: 'C. 3/6',
+        explanation: 'Jawaban yang benar adalah C, yaitu 3/6! Karena angka genap pada dadu ada 3 yaitu {2, 4, 6} dari 6 sisi dadu.'
+      },
+      {
+        section: '🦋 B. Pilihan Ganda',
+        type: 'mc',
+        question: 'Kejadian yang memiliki peluang sebesar 1 disebut ...',
+        options: [
+          { key: 'A', text: 'Kejadian mustahil' },
+          { key: 'B', text: 'Kejadian mungkin' },
+          { key: 'C', text: 'Kejadian pasti' },
+          { key: 'D', text: 'Kejadian acak' }
+        ],
+        correctAnswer: 'C',
+        correctLabelText: 'C. Kejadian pasti',
+        explanation: 'Jawaban yang benar adalah C, yaitu Kejadian pasti! Karena kejadian yang selalu terjadi memiliki nilai peluang sebesar 1.'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. STATE PERMAINAN
+    // ---------------------------------------------------------
+    let playerName = 'Petualang Ajaib';
+    let currentPage = 'beranda';
+    let currentQIndex = 0;
+    let totalScore = 0;
+    let totalCorrect = 0;
+    let isCurrentAnswered = false;
+    let questionResults = Array(10).fill(null); // null | 'correct' | 'spelled'
+    let spellStepCount = 1;
+    let selectedExpression = '😊 Memahami.';
+    let reflectionAnswers = {
+      q1: 'Belajar pengertian peluang, ruang sampel, rumus P(A) = n(A)/n(S), dan jenis kejadian.',
+      q2: 'Menentukan ruang sampel dadu dan koin.',
+      q3: 'Tidak ada, semuanya cukup jelas.',
+      q4: 'Undian, permainan dadu/koin, dan perkiraan cuaca.'
+    };
+
+    // ---------------------------------------------------------
+    // 4. NAMA PEMAIN & NAVIGASI HALAMAN
+    // ---------------------------------------------------------
+    function updatePlayerName(val) {
+      const cleaned = val.trim();
+      playerName = cleaned.length > 0 ? cleaned : 'Petualang Ajaib';
+      document.querySelectorAll('.player-name-label').forEach(el => {
+        el.textContent = playerName;
+      });
+      document.getElementById('final-player-name').textContent = playerName;
+    }
+
+    function startAdventure() {
+      const inputVal = document.getElementById('player-name-input').value;
+      updatePlayerName(inputVal);
+      navigateTo('misi1');
+    }
+
+    function navigateTo(pageId) {
+      playSound('click');
+      currentPage = pageId;
+
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.remove('hidden', 'page-enter');
+        void target.offsetWidth;
+        target.classList.add('page-enter');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === pageId;
+        if (active) {
+          btn.classList.add('bg-purple-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-purple-50', 'text-purple-950', 'hover:bg-purple-100');
+        } else {
+          btn.classList.remove('bg-purple-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-purple-50', 'text-purple-950', 'hover:bg-purple-100');
+        }
+      });
+
+      const guideDialogues = {
+        beranda: `Selamat datang, ${playerName}! Kamu sedang berada di Gerbang Negeri Dongeng. Ayo mulai petualangan untuk menemukan Kristal Keberuntungan!`,
+        misi1: `Ini adalah Misi 1: Gerbang Kerajaan! Bacalah 5 tujuan pembelajaran di Buku Sihir ini sebelum kita masuk ke Kastel Pengetahuan.`,
+        materi: `Ayo jelajahi Misi 2 sampai Misi 5! Jangan lupa mencoba Koin Ajaib, Dadu Bercahaya, dan Tongkat Sihir di setiap tempat ya!`,
+        kuis: `Saatnya Tantangan Peri Luna! Kalau kamu menjawab salah, tenang saja—aku akan mengayunkan tongkat sihir untuk mengubah jawabanmu menjadi benar!`,
+        refleksi: `Selamat datang di Taman Refleksi yang indah, ${playerName}! Ceritakan pengalaman belajarmu di sini ya!`,
+        akhir: `SELAMAT! Kamu telah tiba di Kerajaan Harta Karun dan berhasil mengumpulkan Kristal Keberuntungan!`
+      };
+
+      if (guideDialogues[pageId]) {
+        document.getElementById('luna-speech').textContent = guideDialogues[pageId];
+      }
+
+      if (pageId === 'akhir') {
+        updateFinalCertificate();
+        launchStarsConfetti();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------------------------------------------------------
+    // 5. MATERI INTERAKTIF (MISI 2–5)
+    // ---------------------------------------------------------
+    function openMaterialMission(num) {
+      if (currentPage !== 'materi') {
+        navigateTo('materi');
+      } else {
+        playSound('click');
+      }
+
+      const styles = {
+        2: ['bg-pink-200', 'border-pink-400', 'text-pink-950'],
+        3: ['bg-emerald-200', 'border-emerald-400', 'text-emerald-950'],
+        4: ['bg-purple-200', 'border-purple-400', 'text-purple-950'],
+        5: ['bg-sky-200', 'border-sky-400', 'text-sky-950']
+      };
+
+      for (let i = 2; i <= 5; i++) {
+        const tab = document.getElementById(`tab-mission-${i}`);
+        const panel = document.getElementById(`mission-panel-${i}`);
+        tab.className = 'mission-tab btn-magic p-3 rounded-2xl border-2 text-left';
+
+        if (i === num) {
+          tab.classList.add(...styles[i], 'ring-2', 'ring-purple-400');
+          panel.classList.remove('hidden');
+        } else {
+          tab.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-600', 'hover:bg-white');
+          panel.classList.add('hidden');
+        }
+      }
+
+      const missionSpeech = {
+        2: 'Misi 2: Kastel Pengetahuan! Coba lempar Koin Ajaib dua sisi untuk memahami konsep kemungkinan kejadian.',
+        3: 'Misi 3: Hutan Misteri! Perhatikan angka ganjil A = {1, 3, 5} yang bercahaya pada dadu ajaib!',
+        4: 'Misi 4: Menara Sihir! Klik tombol "Ayunkan Tongkat Sihir Luna" untuk memunculkan langkah penyelesaian soal secara bertahap!',
+        5: 'Misi 5: Taman Keajaiban! Aku, Naga Kecil Bubu, dan Unicorn Mochi akan menjelaskan tiga jenis kejadian!'
+      };
+      document.getElementById('luna-speech').textContent = missionSpeech[num];
+    }
+
+    function tossMagicCoin() {
+      playSound('click');
+      const badge = document.getElementById('sim-coin-badge');
+      const res = document.getElementById('sim-coin-result');
+      badge.classList.remove('animate-toss');
+      void badge.offsetWidth;
+      badge.classList.add('animate-toss');
+
+      const isCrown = Math.random() < 0.5;
+      if (isCrown) {
+        badge.textContent = '👑';
+        res.innerHTML = 'Muncul: <strong class="text-amber-700">Sisi Angka (Mahkota)</strong>';
+      } else {
+        badge.textContent = '⭐';
+        res.innerHTML = 'Muncul: <strong class="text-pink-600">Sisi Gambar (Bintang)</strong>';
+      }
+    }
+
+    function rollGlowingDice() {
+      playSound('magicSpell');
+      const num = Math.floor(Math.random() * 6) + 1;
+      const isOdd = num % 2 === 1;
+      const status = document.getElementById('glowing-dice-status');
+      status.innerHTML = isOdd
+        ? `🎲 Dadu menunjukkan angka <strong class="text-amber-300 text-base">${num}</strong> — Termasuk dalam kejadian angka ganjil <strong>A = {1, 3, 5}</strong>! ✨`
+        : `🎲 Dadu menunjukkan angka <strong class="text-sky-300 text-base">${num}</strong> — Anggota ruang sampel <strong>S</strong> (angka genap).`;
+    }
+
+    function revealNextSpellStep() {
+      playSound('magicSpell');
+      triggerLunaCastAnimation();
+
+      if (spellStepCount < 4) {
+        spellStepCount++;
+        const stepEl = document.getElementById(`spell-step-${spellStepCount}`);
+        if (stepEl) stepEl.classList.remove('hidden');
+
+        const btn = document.getElementById('wand-step-btn');
+        if (spellStepCount < 4) {
+          btn.textContent = `Ayunkan Tongkat Sihir Luna ✨ (Langkah ${spellStepCount}/4)`;
+        } else {
+          btn.textContent = 'Semua Langkah Sihir Terbuka! 🌟 (4/4)';
+        }
+      } else {
+        // Reset kembali ke langkah 1 jika diklik ulang
+        spellStepCount = 1;
+        document.getElementById('spell-step-2').classList.add('hidden');
+        document.getElementById('spell-step-3').classList.add('hidden');
+        document.getElementById('spell-step-4').classList.add('hidden');
+        document.getElementById('wand-step-btn').textContent = 'Ayunkan Tongkat Sihir Luna ✨ (Langkah 1/4)';
+      }
+    }
+
+    function triggerLunaCastAnimation() {
+      const avatar = document.getElementById('luna-avatar-box');
+      avatar.classList.remove('animate-fairy', 'animate-cast');
+      void avatar.offsetWidth;
+      avatar.classList.add('animate-cast');
+      setTimeout(() => {
+        avatar.classList.remove('animate-cast');
+        avatar.classList.add('animate-fairy');
+      }, 950);
+    }
+
+    // ---------------------------------------------------------
+    // 6. TANTANGAN PERI LUNA & SIHIR PENGUBAH JAWABAN SALAH
+    // ---------------------------------------------------------
+    function renderStarTrack() {
+      const track = document.getElementById('quiz-star-track');
+      track.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const dot = document.createElement('div');
+        const st = questionResults[i];
+        let cls = 'bg-purple-100 border-purple-200 text-purple-800';
+        let label = `${i + 1}`;
+        if (st === 'correct') {
+          cls = 'bg-amber-300 border-amber-500 text-amber-950 shadow-sm';
+          label = '⭐';
+        } else if (st === 'spelled') {
+          cls = 'bg-emerald-200 border-emerald-400 text-emerald-950';
+          label = '🪄';
+        } else if (i === currentQIndex) {
+          cls = 'bg-pink-400 border-pink-600 text-white ring-2 ring-pink-200';
+        }
+        dot.className = `h-8 rounded-xl border-2 flex items-center justify-center font-display font-bold text-xs sm:text-sm ${cls}`;
+        dot.textContent = label;
+        track.appendChild(dot);
+      }
+    }
+
+    function renderQuizQuestion() {
+      isCurrentAnswered = false;
+      const q = quizData[currentQIndex];
+
+      document.getElementById('quiz-section-badge').textContent = q.section;
+      document.getElementById('quiz-progress-text').textContent = `${currentQIndex + 1} / 10`;
+      document.getElementById('quiz-number-pill').textContent = `Soal ${currentQIndex + 1}`;
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      document.getElementById('luna-spell-beam').classList.add('hidden');
+      document.getElementById('quiz-feedback-panel').classList.add('hidden');
+
+      renderStarTrack();
+
+      const grid = document.getElementById('quiz-options-grid');
+      grid.innerHTML = '';
+
+      if (q.type === 'tf') {
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+        const items = [
+          { key: 'BENAR', label: '✅ BENAR', base: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950' },
+          { key: 'SALAH', label: '❌ SALAH', base: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950' }
+        ];
+        items.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.key = item.key;
+          btn.className = `opt-card btn-magic ${item.base} border-3 rounded-2xl p-5 font-display font-bold text-xl sm:text-2xl text-center relative`;
+          btn.innerHTML = `<span class="opt-main-label">${item.label}</span><span class="opt-status-tag block text-xs font-extrabold mt-1"></span>`;
+          btn.onclick = () => checkAnswerWithFairyMagic(item.key);
+          grid.appendChild(btn);
+        });
+      } else {
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5';
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.key = opt.key;
+          btn.className = 'opt-card btn-magic bg-white hover:bg-purple-50 border-3 border-purple-200 rounded-2xl p-4 text-left flex items-center justify-between gap-3';
+          btn.innerHTML = `
+            <div class="flex items-center gap-3.5">
+              <span class="opt-badge w-10 h-10 shrink-0 rounded-full bg-purple-200 text-purple-950 font-display font-bold text-lg flex items-center justify-center">${opt.key}</span>
+              <span class="opt-main-label font-display font-semibold text-lg text-purple-950">${opt.text}</span>
+            </div>
+            <span class="opt-status-tag text-xs font-extrabold px-2.5 py-1 rounded-full hidden"></span>
+          `;
+          btn.onclick = () => checkAnswerWithFairyMagic(opt.key);
+          grid.appendChild(btn);
+        });
+      }
+    }
+
+    function checkAnswerWithFairyMagic(selectedKey) {
+      if (isCurrentAnswered) return;
+      isCurrentAnswered = true;
+
+      const q = quizData[currentQIndex];
+      const isCorrect = selectedKey === q.correctAnswer;
+      const cards = document.querySelectorAll('.opt-card');
+
+      cards.forEach(c => (c.disabled = true));
+
+      const fbPanel = document.getElementById('quiz-feedback-panel');
+      const fbIcon = document.getElementById('feedback-fairy-icon');
+      const fbBadge = document.getElementById('feedback-badge');
+      const fbDialogue = document.getElementById('feedback-dialogue');
+      const fbExp = document.getElementById('feedback-explanation');
+      const nextBtn = document.getElementById('quiz-next-button');
+
+      fbPanel.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-purple-50', 'border-purple-400', 'text-purple-950');
+
+      if (isCorrect) {
+        // JAWABAN BENAR
+        totalScore += 10;
+        totalCorrect += 1;
+        questionResults[currentQIndex] = 'correct';
+        updateAllScoreHUD();
+        renderStarTrack();
+
+        playSound('correct');
+        triggerLunaCastAnimation();
+        launchStarsConfetti(18);
+
+        cards.forEach(card => {
+          if (card.dataset.key === q.correctAnswer) {
+            card.className = 'opt-card bg-emerald-300 border-4 border-emerald-600 text-emerald-950 rounded-2xl p-4 sm:p-5 text-left flex items-center justify-between gap-3 ring-4 ring-emerald-200';
+            const tag = card.querySelector('.opt-status-tag');
+            if (tag) {
+              tag.textContent = '✨ Jawaban Benar (+10)';
+              tag.classList.remove('hidden');
+              tag.classList.add('bg-white/90', 'text-emerald-900');
+            }
+          } else {
+            card.classList.add('opacity-50');
+          }
+        });
+
+        fbPanel.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+        fbIcon.textContent = '🧚‍♀️✨';
+        fbBadge.className = 'inline-block bg-emerald-500 text-white font-display font-bold text-xs px-3 py-0.5 rounded-full';
+        fbBadge.textContent = '⭐ Jawaban Tepat! (+10 Poin)';
+        fbDialogue.textContent = 'Peri Luna: "Yeay! Kamu hebat sekali! Jawabanmu benar! ✨"';
+        fbExp.textContent = q.explanation;
+
+        document.getElementById('luna-speech').textContent = 'Yeay! Kamu hebat sekali! Jawabanmu benar! ✨ (+10 Poin)';
+      } else {
+        // JAWABAN SALAH -> SIHIR PERI LUNA MENGUBAH JAWABAN MENJADI BENAR!
+        questionResults[currentQIndex] = 'spelled';
+        renderStarTrack();
+
+        playSound('magicSpell');
+        triggerLunaCastAnimation();
+
+        // Langkah 1: Tampilkan dulu bahwa pilihan pemain belum tepat (merah)
+        let wrongCard = null;
+        let rightCard = null;
+        cards.forEach(card => {
+          if (card.dataset.key === selectedKey) {
+            wrongCard = card;
+            card.className = 'opt-card bg-rose-200 border-3 border-rose-500 text-rose-950 rounded-2xl p-4 sm:p-5 text-left flex items-center justify-between gap-3';
+            const tag = card.querySelector('.opt-status-tag');
+            if (tag) {
+              tag.textContent = '❌ Pilihanmu (Belum Tepat)';
+              tag.classList.remove('hidden');
+              tag.classList.add('bg-rose-500', 'text-white');
+            }
+          } else if (card.dataset.key === q.correctAnswer) {
+            rightCard = card;
+          } else {
+            card.classList.add('opacity-45');
+          }
+        });
+
+        // Munculkan berkas cahaya sihir Peri Luna
+        const beam = document.getElementById('luna-spell-beam');
+        beam.classList.remove('hidden', 'magic-beam-active');
+        void beam.offsetWidth;
+        beam.classList.add('magic-beam-active');
+        beam.classList.remove('hidden');
+
+        // Langkah 2 (Setelah 320ms efek ayunan tongkat sihir): Peri Luna menyulap kartu salah & kartu benar secara nyata!
+        setTimeout(() => {
+          if (wrongCard) {
+            wrongCard.classList.add('card-spell-transformed', 'opacity-75');
+            const wTag = wrongCard.querySelector('.opt-status-tag');
+            if (wTag) {
+              wTag.textContent = '🪄 Disihir Luna → Diganti ke Jawaban Benar';
+              wTag.className = 'opt-status-tag text-xs font-extrabold px-2.5 py-1 rounded-full bg-purple-600 text-white';
+            }
+          }
+          if (rightCard) {
+            rightCard.className = 'opt-card card-spell-transformed bg-gradient-to-r from-amber-200 via-emerald-200 to-emerald-300 border-4 border-emerald-600 text-emerald-950 rounded-2xl p-4 sm:p-5 text-left flex items-center justify-between gap-3 ring-4 ring-amber-300 shadow-lg';
+            const rTag = rightCard.querySelector('.opt-status-tag');
+            if (rTag) {
+              rTag.textContent = '✨ Diubah Sihir Luna: Jawaban Benar!';
+              rTag.className = 'opt-status-tag text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-600 text-white';
+            }
+          }
+        }, 320);
+
+        fbPanel.classList.add('bg-purple-50', 'border-purple-400', 'text-purple-950');
+        fbIcon.textContent = '🪄🧚‍♀️';
+        fbBadge.className = 'inline-block bg-purple-600 text-white font-display font-bold text-xs px-3 py-0.5 rounded-full';
+        fbBadge.textContent = '🪄 Sihir Pengetahuan Peri Luna (+0 Poin)';
+        fbDialogue.textContent = 'Peri Luna: "Ups! Sepertinya ada yang keliru, tidak apa-apa! Biar aku bantu mengubah jawabanmu dengan sihir pengetahuan! 🪄"';
+        fbExp.textContent = `${q.explanation} Jangan menyerah, ya! Kamu pasti bisa!`;
+
+        document.getElementById('luna-speech').textContent = 'Ups! Sepertinya ada yang keliru, tidak apa-apa! Aku sudah mengubah jawabanmu menjadi jawaban yang benar dengan sihir pengetahuan! 🪄';
+      }
+
+      if (currentQIndex === quizData.length - 1) {
+        nextBtn.textContent = 'Menuju Taman Refleksi 🌈 ➡️';
+      } else {
+        nextBtn.textContent = 'Lanjut ke Soal Berikutnya ➡️';
+      }
+    }
+
+    function goToNextQuestion() {
+      playSound('click');
+      if (currentQIndex < quizData.length - 1) {
+        currentQIndex++;
+        renderQuizQuestion();
+      } else {
+        navigateTo('refleksi');
+      }
+    }
+
+    function updateAllScoreHUD() {
+      const stars = totalCorrect;
+      document.getElementById('hud-score').textContent = totalScore;
+      document.getElementById('quiz-live-score').textContent = `${totalScore} (${stars} ⭐)`;
+    }
+
+    // ---------------------------------------------------------
+    // 7. TAMAN REFLEKSI & HALAMAN AKHIR KERAJAAN HARTA KARUN
+    // ---------------------------------------------------------
+    function chooseExpression(btnEl, label) {
+      playSound('click');
+      selectedExpression = label;
+      document.querySelectorAll('.expr-btn').forEach(b => {
+        b.classList.remove('bg-amber-200', 'border-amber-500', 'ring-2', 'ring-amber-400');
+        b.classList.add('bg-white', 'border-amber-200');
+      });
+      btnEl.classList.remove('bg-white', 'border-amber-200');
+      btnEl.classList.add('bg-amber-200', 'border-amber-500', 'ring-2', 'ring-amber-400');
+      document.getElementById('expression-status').textContent = `Ekspresi terpilih: ${label}`;
+    }
+
+    function submitReflection(e) {
+      e.preventDefault();
+      playSound('magicSpell');
+      triggerLunaCastAnimation();
+
+      const a1 = document.getElementById('q-ref-1').value.trim() || 'Belajar tentang peluang, ruang sampel, titik sampel, dan jenis kejadian.';
+      const a2 = document.getElementById('q-ref-2').value.trim() || 'Menentukan ruang sampel dadu dan koin.';
+      const a3 = document.getElementById('q-ref-3').value.trim() || 'Sudah memahami seluruh materi dengan baik.';
+      const a4 = document.getElementById('q-ref-4').value.trim() || 'Melempar koin undian dan prakiraan cuaca.';
+      const expr = selectedExpression || '😊 Memahami.';
+
+      reflectionAnswers = { q1: a1, q2: a2, q3: a3, q4: a4 };
+
+      document.getElementById('saved-expression-badge').textContent = `Ekspresi: ${expr}`;
+      document.getElementById('reflection-saved-content').innerHTML = `
+        <p><strong>1. Apa yang kamu pelajari?</strong> ${escapeHtml(a1)}</p>
+        <p><strong>2. Materi apa yang paling mudah dipahami?</strong> ${escapeHtml(a2)}</p>
+        <p><strong>3. Apa yang masih membingungkan?</strong> ${escapeHtml(a3)}</p>
+        <p><strong>4. Bagaimana penerapan peluang dalam kehidupan sehari-hari?</strong> ${escapeHtml(a4)}</p>
+      `;
+
+      const box = document.getElementById('reflection-saved-box');
+      box.classList.remove('hidden');
+      document.getElementById('luna-speech').textContent = `Terima kasih ${playerName}! Catatan refleksimu sudah tersimpan di Buku Sihir. Sekarang ayo masuk ke Kerajaan Harta Karun!`;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function getPredicateByScore(score) {
+      if (score >= 90) return '👑 Ratu/Raja Matematika';
+      if (score >= 70) return '🧙‍♀️ Penyihir Cerdas';
+      if (score >= 50) return '⚔️ Petualang Hebat';
+      return '🧚 Murid Peri Luna';
+    }
+
+    function updateFinalCertificate() {
+      playSound('fanfare');
+      document.getElementById('final-player-name').textContent = playerName;
+      document.getElementById('final-total-score').textContent = totalScore;
+      document.getElementById('final-correct-count').textContent = `${totalCorrect} / 10`;
+      document.getElementById('final-predicate').textContent = getPredicateByScore(totalScore);
+      document.getElementById('final-stars-text').textContent = `${totalCorrect} Bintang Keberuntungan ⭐`;
+      document.getElementById('final-mood-badge').textContent = selectedExpression || '😊 Memahami.';
+      document.getElementById('final-ref-1').textContent = reflectionAnswers.q1;
+      document.getElementById('final-ref-2').textContent = reflectionAnswers.q2;
+      document.getElementById('final-ref-3').textContent = reflectionAnswers.q3;
+      document.getElementById('final-ref-4').textContent = reflectionAnswers.q4;
+    }
+
+    function restartWholeGame() {
+      playSound('click');
+      currentQIndex = 0;
+      totalScore = 0;
+      totalCorrect = 0;
+      questionResults = Array(10).fill(null);
+      updateAllScoreHUD();
+      renderQuizQuestion();
+      navigateTo('kuis');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function launchStarsConfetti(count = 42) {
+      const icons = ['⭐', '✨', '💎', '🌸', '🦋'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-star text-lg sm:text-xl';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.animationDuration = `${2 + Math.random() * 2}s`;
+        el.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4400);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 8. INISIALISASI GAME SAAT HALAMAN DIMUAT
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      openMaterialMission(2);
+      renderQuizQuestion();
+      navigateTo('beranda');
+    });
+  </script>
+</body>
+</html>
